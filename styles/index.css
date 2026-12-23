@@ -1,0 +1,144 @@
+@font-face {
+  font-family: "Apex Lake";
+  src: url("../assets/fonts/apex-lake.ttf") format("truetype");
+  font-display: swap;
+}
+
+.index-page main { margin-top: 73px; }
+.spotlight h1 { text-align: center; margin-bottom: 13px; }
+.spotlight-panel { position: relative; isolation: isolate; }
+.texture {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+/* These are the cropped photograph and masked, rotated disc in the Figma panel. */
+.texture::before, .texture::after { content: ""; position: absolute; }
+.texture::before {
+  inset: 0;
+  background: url("../assets/chroma/40.webp") center 24.82% / 100% 298.57% no-repeat;
+  opacity: .095;
+}
+.texture::after {
+  top: 22%;
+  left: 61.8%;
+  width: 39.7%;
+  aspect-ratio: 223.24 / 221.89;
+  transform: translate(-50%, -50%) rotate(-68deg);
+  background: url("../assets/chroma/shape-14.webp") center / contain no-repeat;
+  opacity: .13;
+}
+.spotlight ul {
+  position: relative;
+  outline: 1px solid rgb(0 0 0 / 30%);
+  outline-offset: -1px;
+}
+.spotlight li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 35px;
+  padding: 4px 14px 4px 10px;
+  font: 18px/21px var(--serif);
+}
+.spotlight li + li { border-top: 1px solid rgb(0 0 0 / 16%); }
+@media (min-resolution: 2dppx) {
+  .spotlight li + li { border-top: .5px solid rgb(0 0 0 / 25%); }
+}
+.spotlight a { text-decoration: none; }
+.spotlight time {
+  margin-left: auto;
+  color: var(--grey);
+  font: italic 14px/17px Inter, Arial, sans-serif;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.instructions { margin-top: 82px; }
+.instructions a { color: #3682c1; }
+.filters { margin-top: 20px; }
+.filter-toggle {
+  width: min(100%, 382px);
+  min-height: 34px;
+  border: 1px solid #aaa;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 8px;
+  font: 16px/19px var(--mono);
+  color: #8e8e8e;
+}
+.filter-toggle svg { flex: 0 0 20px; height: 20px; }
+.filter-toggle .plus { margin-left: auto; color: black; }
+.filter-toggle[aria-expanded="true"] .plus path:last-child { display: none; }
+.filter-toggle.active span { color: black; }
+#filter-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(860px, 100vw - 2 * var(--gutter));
+  margin-top: 30px;
+  padding: 17px 0 0;
+  border-top: 1px solid black;
+}
+#filter-list h2 { font: bold 20px/23px var(--serif); margin-bottom: 9px; }
+.filter-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 46px;
+  font: 16px/20px "Courier New", monospace;
+}
+.filter-option .glyph { width: 24px; height: 24px; color: var(--grey); }
+.filter-option[aria-pressed="true"] span { text-decoration: underline; text-underline-offset: 3px; }
+
+.alphabet, .empty { margin-top: 50px; }
+.alphabet {
+  width: min(710px, 50vw + var(--measure) / 2 - var(--gutter));
+  margin-left: -2px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: min(86px, 9vw);
+  grid-auto-rows: minmax(14px, auto);
+  align-items: start;
+}
+/* Each entry takes four tracks (56px). Ten more fit the initial and
+   the gap to the next letter. Auto-placement keeps A–Z in reading order. */
+.letter { grid-row: span calc(10 + 4 * var(--rows)); }
+.letter h2 {
+  font: 60px/72px "Apex Lake", var(--serif);
+  margin: 0 0 30px -2px;
+}
+
+@media (max-width: 860px) {
+  .alphabet { width: 100%; margin-left: 0; column-gap: 30px; }
+}
+@media (max-width: 680px) {
+  #filter-list { grid-template-columns: repeat(2, 1fr); row-gap: 24px; }
+}
+@media (max-width: 600px) {
+  .index-page main { margin-top: 48px; }
+  .instructions { margin-top: 58px; }
+  .spotlight li { gap: 9px; padding-inline: 8px; min-height: 40px; }
+  .spotlight .tag-row { gap: 7px; }
+  .spotlight time { font-size: 13px; }
+  .alphabet { grid-template-columns: 1fr; grid-auto-rows: auto; row-gap: 50px; margin-top: 42px; }
+  .letter { grid-row: auto; }
+  .letter h2 { margin-bottom: 22px; }
+  .filter-option { gap: 8px; font-size: 15px; }
+}
+@media (max-width: 450px) {
+  .spotlight li { display: grid; grid-template-columns: 1fr auto; gap: 3px 4px; padding-block: 7px; }
+  .spotlight time { grid-area: 1 / 2; }
+  .spotlight .tag-row { grid-column: 1 / -1; }
+  .texture::after { width: 66%; top: 39%; }
+  #filter-list { column-gap: 12px; }
+  .filter-option { font-size: 14px; }
+  .filter-option .glyph { width: 19px; height: 19px; }
+}
+@media (max-width: 350px) {
+  #filter-list { grid-template-columns: 1fr; }
+}

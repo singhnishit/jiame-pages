@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" role="img" aria-label="Small groups">
+  <circle cx="8" cy="4.25" r="2.5"/>
+  <circle cx="2.6" cy="6.2" r="1.95"/>
+  <circle cx="13.4" cy="6.2" r="1.95"/>
+  <path d="M4.25 14.25v-2.1C4.25 9.7 5.7 8 8 8s3.75 1.7 3.75 4.15v2.1zM0 13v-1c0-1.95 1.5-3.15 3.85-2.6-.7 1.06-.85 2.4-.85 3.6zm16 0h-3c0-1.2-.15-2.54-.85-3.6C14.5 8.85 16 10.05 16 12z"/>
+</svg>
