@@ -6,7 +6,11 @@
 
 .index-page main { margin-top: 73px; }
 .spotlight h1 { text-align: center; margin-bottom: 13px; }
-.spotlight-panel { position: relative; isolation: isolate; }
+.spotlight-panel {
+  --texture-boost: 1.1;
+  position: relative;
+  isolation: isolate;
+}
 .texture {
   position: absolute;
   inset: 0;
@@ -19,7 +23,7 @@
 .texture::before {
   inset: 0;
   background: url("../assets/chroma/40.webp") center 24.82% / 100% 298.57% no-repeat;
-  opacity: .095;
+  opacity: calc(.095 * var(--texture-boost));
 }
 .texture::after {
   top: 22%;
@@ -28,7 +32,7 @@
   aspect-ratio: 223.24 / 221.89;
   transform: translate(-50%, -50%) rotate(-68deg);
   background: url("../assets/chroma/shape-14.webp") center / contain no-repeat;
-  opacity: .13;
+  opacity: calc(.13 * var(--texture-boost));
 }
 .spotlight ul {
   position: relative;
@@ -42,7 +46,16 @@
   min-height: 35px;
   padding: 4px 14px 4px 10px;
   font: 18px/21px var(--serif);
+  /* Keep one continuous image. A white overlay cancels the boost on resting rows. */
+  background-color: rgb(255 255 255 / calc(1 - 1 / var(--texture-boost)));
 }
+@media (prefers-reduced-motion: no-preference) {
+  .spotlight li { transition: background-color 150ms ease-out; }
+}
+@media (hover: hover) {
+  .spotlight li:hover { background-color: transparent; }
+}
+.spotlight li:has(:focus-visible) { background-color: transparent; }
 .spotlight li + li { border-top: 1px solid rgb(0 0 0 / 16%); }
 @media (min-resolution: 2dppx) {
   .spotlight li + li { border-top: .5px solid rgb(0 0 0 / 25%); }

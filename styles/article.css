@@ -16,12 +16,12 @@ article { position: relative; }
   margin: 17px 0 27px;
 }
 .article-heading .glyph { width: 25px; height: 25px; }
-.updated { font-size: 18px; line-height: 22px; color: var(--grey); }
+.updated, .article-heading > button { color: var(--grey); }
 .article-heading > button {
   display: block;
   margin-inline: auto;
-  color: var(--grey);
-  font: italic 18px/21px var(--mono);
+  font-family: var(--mono);
+  font-style: italic;
 }
 .lead strong { font-weight: inherit; }
 article h2 {
@@ -83,7 +83,7 @@ sup a:hover, .backlink:hover { text-decoration: underline; }
   .article-page main { margin-top: 38px; }
   .article-heading { margin-bottom: 52px; }
   .article-heading .tag-row { margin-block: 14px 22px; }
-  .updated, .article-heading > button { font-size: 16px; line-height: 20px; }
+  .updated, .article-heading > button { line-height: 20px; }
   article p { hyphens: auto; }
   article h2 { font-size: 25px; line-height: 29px; margin: 32px 0 22px; }
   figure { margin-block: 18px 28px; }
