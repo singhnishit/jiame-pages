@@ -16,7 +16,7 @@ article { position: relative; }
   margin: 17px 0 27px;
 }
 .article-heading .glyph { width: 25px; height: 25px; }
-.updated, .article-heading > button { color: var(--grey); }
+.updated, .article-heading > button { font-size: 14px; color: var(--grey); }
 .article-heading > button {
   display: block;
   margin-inline: auto;

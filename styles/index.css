@@ -7,7 +7,7 @@
 .index-page main { margin-top: 73px; }
 .spotlight h1 { text-align: center; margin-bottom: 13px; }
 .spotlight-panel {
-  --texture-boost: 1.1;
+  --texture-boost: 1.25;
   position: relative;
   isolation: isolate;
 }
